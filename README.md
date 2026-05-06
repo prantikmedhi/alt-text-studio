@@ -1,22 +1,30 @@
-# Alt Text Studio
+# Alt Text Studio — AI alt text generator (Gemini Vision)
 
-Generate clean alt text from an image, with a couple of practical styles (accessibility-first, ecommerce, blog, or short + punchy).
+Alt Text Studio is a simple **AI alt text generator** for the web. Upload an image, pick a style, and get **clean, human-sounding alt text** you can paste into your site.
 
-## Why
+If you build websites, write product pages, or care about accessibility, this is the kind of tool you actually use.
 
-Alt text is easy to skip when you’re shipping fast. This makes it a 10‑second step instead of a “later” task.
+## What it does
 
-## What you get
+- Upload an image (drag/drop or file picker)
+- Choose a style:
+  - **Accessibility-first** (default)
+  - **Ecommerce** (product-page friendly)
+  - **Blog** (neutral, descriptive)
+  - **Short + punchy**
+- Optional context ("product page for a blue hoodie")
+- One-click copy
 
-- Drag/drop an image (or pick a file)
-- Choose a style + optional context
-- Copy the result
-- No guessing: if something isn’t clearly visible, the prompt tells the model not to invent details
+## Why it exists
 
-## Tech
+Alt text is easy to skip when you’re moving fast. This makes it quick, consistent, and harder to procrastinate.
 
-- Next.js (App Router) + TypeScript + Tailwind
-- Gemini API (vision)
+It also avoids the most common failure mode: **making stuff up**. The prompt is strict about describing only what’s visible.
+
+## Tech stack
+
+- Next.js (App Router) + TypeScript + Tailwind CSS
+- Google Gemini API (Vision)
 
 ## Run locally
 
@@ -42,6 +50,22 @@ npm run dev
 
 Open http://localhost:3000
 
-## Notes
+## Environment variables
 
-This app sends the uploaded image to the Gemini API to generate alt text.
+- `GEMINI_API_KEY` (required)
+- `GEMINI_MODEL` (optional, default: `gemini-2.0-flash`)
+
+## Notes / limitations
+
+- The app sends the uploaded image to the Gemini API to generate alt text.
+- It does not try to identify brands, people, or details that aren’t clearly visible.
+
+## Roadmap (nice-to-have)
+
+- Batch mode (multiple images)
+- Save history + compare outputs
+- Browser extension
+
+## License
+
+MIT
