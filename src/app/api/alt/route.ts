@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import OpenAI from "openai";
+import { GoogleGenerativeAI } from "@google/generative-ai";
 import { z } from "zod";
 
 export const runtime = "nodejs";
@@ -32,15 +32,17 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { imageDataUrl, context, tone, maxLength } = RequestSchema.parse(body);
 
-    const apiKey = process.env.OPENAI_API_KEY;
+    const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
       return NextResponse.json(
-        { error: "Missing OPENAI_API_KEY" },
+        { error: "Missing GEMINI_API_KEY" },
         { status: 500 },
       );
     }
 
-    const client = new OpenAI({ apiKey });
+    const client = new GoogleGenerativeAI(apiKey);
+    const modelName = process.env.GEMINI_MODEL ?? "gemini-2.0-flash";
+    const model = client.getGenerativeModel({ model: modelName });
 
     const prompt = [
       "You are writing alt text for an image.",
@@ -54,25 +56,28 @@ export async function POST(req: Request) {
       .filter(Boolean)
       .join("\n");
 
-    const res = await client.chat.completions.create({
-      model: process.env.OPENAI_MODEL ?? "gpt-4.1-mini",
-      messages: [
+    const base64 = imageDataUrl.split(",")[1] ?? "";
+    const mime = imageDataUrl.match(/^data:(.*?);base64,/)?.[1] ?? "image/png";
+
+    const res = await model.generateContent({
+      contents: [
         {
           role: "user",
-          content: [
-            { type: "text", text: prompt },
-            { type: "image_url", image_url: { url: imageDataUrl } },
+          parts: [
+            { text: prompt },
+            { inlineData: { data: base64, mimeType: mime } },
           ],
         },
       ],
-      temperature: 0.4,
+      generationConfig: {
+        temperature: 0.4,
+      },
     });
 
-    const alt = res.choices[0]?.message?.content?.trim() ?? "";
+    const alt = res.response.text().trim();
     return NextResponse.json({ alt });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Unknown error";
     return NextResponse.json({ error: message }, { status: 400 });
   }
 }
-

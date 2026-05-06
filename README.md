@@ -1,12 +1,22 @@
 # Alt Text Studio
 
-A tiny web app that turns an image into clean, human-sounding alt text.
+Generate clean alt text from an image, with a couple of practical styles (accessibility-first, ecommerce, blog, or short + punchy).
 
-## What it does
+## Why
 
-- Upload an image
-- Pick a style (accessibility-first, ecommerce, blog, or short + punchy)
-- Copy the alt text
+Alt text is easy to skip when you’re shipping fast. This makes it a 10‑second step instead of a “later” task.
+
+## What you get
+
+- Drag/drop an image (or pick a file)
+- Choose a style + optional context
+- Copy the result
+- No guessing: if something isn’t clearly visible, the prompt tells the model not to invent details
+
+## Tech
+
+- Next.js (App Router) + TypeScript + Tailwind
+- Gemini API (vision)
 
 ## Run locally
 
@@ -16,13 +26,13 @@ A tiny web app that turns an image into clean, human-sounding alt text.
 npm i
 ```
 
-2) Env
+2) Add env
 
 ```bash
 cp .env.example .env.local
 ```
 
-Add `OPENAI_API_KEY`.
+Set `GEMINI_API_KEY`.
 
 3) Start
 
@@ -34,5 +44,4 @@ Open http://localhost:3000
 
 ## Notes
 
-- The app sends the uploaded image to the model provider to generate alt text.
-- It avoids guessing. If something isn’t clearly visible, it won’t invent it.
+This app sends the uploaded image to the Gemini API to generate alt text.
