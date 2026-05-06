@@ -14,7 +14,6 @@ function readFileAsDataUrl(file: File) {
 }
 
 export function AltTextStudio() {
-  const [file, setFile] = useState<File | null>(null);
   const [imageDataUrl, setImageDataUrl] = useState<string>("");
   const [context, setContext] = useState<string>("");
   const [tone, setTone] = useState<Tone>("accessibility");
@@ -28,7 +27,6 @@ export function AltTextStudio() {
   async function onPick(f: File | null) {
     setError("");
     setAlt("");
-    setFile(f);
     if (!f) {
       setImageDataUrl("");
       return;
